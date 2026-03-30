@@ -19,7 +19,7 @@ The notification client is a Java library used by other NovaCRM modules (pipelin
 |---|---|---|
 | `NotificationClient` | Java class | Methods: `getNotifications(userId)`, `createNotification(request)`, `markAsRead(notificationId)` |
 | `NotificationPreferencesClient` | Java class | Methods: `getPreferences(userId)`, `updatePreferences(userId, preferences)` |
-| Model records | Java records | `Notification`, `NotificationPreferences`, `NotificationType`, `CreateNotificationRequest` |
+| Model records | Java records/enums | `Notification`, `NotificationPreferences`, `NotificationType`, `Priority`, `CreateNotificationRequest`, `UpdatePreferencesRequest` |
 
 ### Consumed
 
