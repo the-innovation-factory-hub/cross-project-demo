@@ -1,0 +1,8 @@
+{
+  "name": "cross-project",
+  "version": "1.0.0",
+  "description": "Cross-project workflow for multi-component story coordination. Provides /init-story, /analyze, /converge, /implement, /sync-docs, /finalize commands and @analyst, @architect, @sync agents.",
+  "commands": "./commands/",
+  "agents": "./agents/",
+  "skills": "./skills/"
+}

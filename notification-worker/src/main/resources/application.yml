@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: notification-worker
+  main:
+    web-application-type: none
+
+novacrm:
+  notification-api:
+    base-url: http://localhost:8080
+
+logging:
+  level:
+    com.novacrm: INFO
+    org.springframework: WARN

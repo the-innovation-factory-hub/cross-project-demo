@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CRM Events",
+  "description": "Business events emitted by NovaCRM modules, consumed by notification-worker.",
+  "oneOf": [
+    { "$ref": "#/$defs/LeadAssigned" },
+    { "$ref": "#/$defs/DealStageChanged" }
+  ],
+  "$defs": {
+    "LeadAssigned": {
+      "type": "object",
+      "title": "LeadAssigned",
+      "description": "Emitted when a new lead is assigned to a sales rep.",
+      "properties": {
+        "eventType": {
+          "type": "string",
+          "const": "LeadAssigned"
+        },
+        "leadId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "userId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The sales rep who received the lead assignment"
+        },
+        "leadName": {
+          "type": "string",
+          "description": "Display name of the lead"
+        },
+        "source": {
+          "type": "string",
+          "description": "Lead source (e.g., website, referral, trade-show)"
+        }
+      },
+      "required": ["eventType", "leadId", "userId", "leadName", "source"]
+    },
+    "DealStageChanged": {
+      "type": "object",
+      "title": "DealStageChanged",
+      "description": "Emitted when a deal moves to a different stage in the sales pipeline.",
+      "properties": {
+        "eventType": {
+          "type": "string",
+          "const": "DealStageChanged"
+        },
+        "dealId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "userId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The sales rep who owns the deal"
+        },
+        "dealName": {
+          "type": "string"
+        },
+        "fromStage": {
+          "type": "string",
+          "description": "Previous pipeline stage"
+        },
+        "toStage": {
+          "type": "string",
+          "description": "New pipeline stage"
+        },
+        "amount": {
+          "type": "number",
+          "description": "Deal value in the base currency"
+        }
+      },
+      "required": ["eventType", "dealId", "userId", "dealName", "fromStage", "toStage", "amount"]
+    }
+  }
+}
