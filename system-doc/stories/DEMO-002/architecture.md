@@ -133,27 +133,18 @@ Not a formal contract, but a library dependency. Changes:
 
 **What**: The notification-worker analysis proposes `LeadAssigned -> HIGH` and `DealStageChanged -> LOW` as the priority mapping. This is a business rule not specified in the story acceptance criteria.
 
-**Who**: notification-worker
 
-**Options**:
-- (A) Accept the proposed mapping (LeadAssigned=HIGH, DealStageChanged=LOW) -- intuitive since new leads require immediate attention.
 - (B) Default both event types to LOW -- conservative, matches the story's default behavior.
-- (C) Make the mapping configurable via application.yml -- more flexible but adds scope.
 
-**Recommendation**: Option (A). It provides a meaningful demonstration of the priority feature and is the simplest to implement. The mapping can always be changed later.
 
 ### 2. Deployment ordering
 
 **What**: The worker cannot compile until the updated notification-client (v1.1.0) is published to mavenLocal. The API should be deployed before the worker so that the `priority` field is accepted when the worker starts sending it.
 
-**Who**: All three components.
-
-**Resolution**: This is not a conflict but an implementation sequencing constraint. The recommended order is: (1) notification-api, (2) notification-client (build + publishToMavenLocal), (3) notification-worker. This is noted here for developer awareness. No action needed.
+order is: (1) notification-api, (2) notification-client (build + publishToMavenLocal), (3) notification-worker. 
 
 ### 3. Java version discrepancy (minor, out of scope)
 
 **What**: The notification-client analysis notes that `build.gradle` targets Java 17 while documentation mentions Java 21.
 
-**Who**: notification-client, notification-worker.
-
-**Resolution**: Out of scope for this story. Both components use Java 17 in practice. No action needed for DEMO-002.
+Out of scope for this story. 
