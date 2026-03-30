@@ -17,7 +17,7 @@ The backend follows a strict hexagonal architecture where the domain layer has n
 
 ### Domain layer (`domain/`)
 
-- **`model/`** — Entities and value objects: `Notification`, `NotificationPreferences`, `NotificationType` enum. JPA annotations are placed on domain entities as a pragmatic compromise for this demo.
+- **`model/`** — Entities and value objects: `Notification`, `NotificationPreferences`, `NotificationType` enum, `Priority` enum (`HIGH`, `LOW`). JPA annotations are placed on domain entities as a pragmatic compromise for this demo.
 - **`port/`** — Interfaces defining how the domain interacts with the outside world:
   - `NotificationRepository` — persistence port for notifications
   - `PreferencesRepository` — persistence port for preferences
@@ -45,7 +45,7 @@ The backend follows a strict hexagonal architecture where the domain layer has n
 com.novacrm.notifications.api
 ├── NotificationApiApplication
 ├── domain
-│   ├── model     (Notification, NotificationPreferences, NotificationType)
+│   ├── model     (Notification, NotificationPreferences, NotificationType, Priority)
 │   ├── port      (NotificationRepository, PreferencesRepository)
 │   └── service   (NotificationService, PreferencesService)
 └── infrastructure

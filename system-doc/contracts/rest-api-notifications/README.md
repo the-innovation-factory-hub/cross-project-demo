@@ -5,7 +5,7 @@
 | **Owner** | `notification-api` |
 | **Consumers** | `notification-client` |
 | **Type** | REST (synchronous) |
-| **Version** | 1.0.0 |
+| **Version** | 1.1.0 |
 | **Status** | Active |
 | **Spec file** | [openapi.yaml](openapi.yaml) |
 
@@ -27,4 +27,5 @@ REST API for managing notifications and user notification preferences in NovaCRM
 
 | Version | Date | Description |
 |---|---|---|
+| 1.1.0 | 2026-03-30 | Add Priority enum (HIGH, LOW) to Notification and CreateNotificationRequest. Priority defaults to LOW when omitted. |
 | 1.0.0 | 2026-03-30 | Initial contract — notifications CRUD + preferences management |
