@@ -156,9 +156,10 @@ Original story (French): "Ajoute une notion de type de contenu textuel a ma noti
 ## Questions for architect / developer
 
 1. **Story interpretation**: The story says "Ajoute une notion de type de contenu textuel" -- this analysis interprets this as adding a new `content` String field to Notification. Could it instead mean something else, such as a content type enum (e.g., PLAIN_TEXT, HTML, MARKDOWN) rather than a content body? The phrase "Le contenu est obligatoire. Il est limite a 255 caracteres" strongly suggests a text body field, but confirmation is welcome.
-
+Only text
 2. **Relationship to existing `message` field**: The `Notification` entity already has a `message` field (String, non-null). Is `content` a separate field alongside `message`, or should `message` be renamed to `content`? This analysis assumes `content` is a new, additional field. If the intent is to replace `message`, that would be a breaking change requiring migration of existing consumers.
-
+Separte field, other purpose
 3. **Validation approach**: Should content length validation use Jakarta Bean Validation annotations (`@NotBlank @Size(max=255)` on the DTO) or domain-level validation in `NotificationService`? This analysis proposes domain-level validation to keep business rules in the domain layer, consistent with the hexagonal architecture. Bean Validation on the DTO could be added as a complementary measure.
-
+YEs
 4. **Impact on `notification-client` and `notification-worker`**: Adding a required `content` field to `CreateNotificationRequest` is a breaking change for consumers. The `notification-client` will need to be updated to include `content` in its request model, and `notification-worker` will need to provide content when creating notifications. The architect should confirm this cross-component impact during convergence.
+OK

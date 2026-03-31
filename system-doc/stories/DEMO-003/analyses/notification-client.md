@@ -144,7 +144,8 @@ The `notification-api` analysis (iteration 1) proposes the following contract ch
 ## Questions for architect / developer
 
 1. **Record component ordering and caller breakage**: Adding `content` to the `CreateNotificationRequest` record changes its canonical constructor. The `notification-worker` component (and any other caller) must be updated simultaneously. Should the implementation coordinate a version bump of the client library (e.g., 1.0.0 to 1.1.0) to signal this breaking change?
-
+YES
 2. **Placement of `content` in `Notification` record**: This analysis proposes placing `content` after `message` for logical grouping. However, the exact position in a record affects the canonical constructor parameter order. Should we match the OpenAPI schema field ordering exactly, or is the proposed order acceptable?
-
+two records
 3. **Backward compatibility during rollout**: If the client library is updated before the API is deployed, `content` will be `null` in deserialized `Notification` responses (since the old API does not return it). The `@JsonIgnoreProperties(ignoreUnknown = true)` annotation handles unknown fields from the API, but a missing expected field in the JSON will result in `null` in the record. Is this acceptable for the transition period, or should the rollout be coordinated (API first, then client)?
+No need backward
