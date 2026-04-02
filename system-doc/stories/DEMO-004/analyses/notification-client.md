@@ -144,7 +144,8 @@ The field should NOT be in the `required` list of either schema since the badge 
 ## Questions for architect / developer
 
 1. **Field name**: The story says "badge" is an image URL. Should the field be named `badgeUrl` (explicit about being a URL) or just `badge` (shorter)? This analysis assumes `badgeUrl` for clarity, but the contract owner (notification-api) will set the canonical name.
-
+YES badgeUrl
 2. **Client-side validation**: Should the client library validate the badge URL format (HTTPS, actito.com domain) before sending the request, or should it rely entirely on server-side validation? This analysis assumes no client-side validation (consistent with the existing pattern where the client is a thin wrapper), but adding basic validation could improve developer experience with earlier error messages.
-
+No client side validattion 
 3. **Contract update timing**: The `rest-api-notifications` contract (owned by notification-api) must be updated to include the `badgeUrl` field before this component's changes are finalized. The notification-api analysis should propose the exact schema changes.
+YES
