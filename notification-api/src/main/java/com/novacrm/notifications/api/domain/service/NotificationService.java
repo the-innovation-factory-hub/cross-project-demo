@@ -2,6 +2,7 @@ package com.novacrm.notifications.api.domain.service;
 
 import com.novacrm.notifications.api.domain.model.Notification;
 import com.novacrm.notifications.api.domain.model.NotificationType;
+import com.novacrm.notifications.api.domain.model.Priority;
 import com.novacrm.notifications.api.domain.port.NotificationRepository;
 import com.novacrm.notifications.api.domain.port.PreferencesRepository;
 import org.slf4j.Logger;
@@ -23,14 +24,22 @@ public class NotificationService {
         this.preferencesRepository = preferencesRepository;
     }
 
-    public Notification create(UUID userId, NotificationType type, String title, String message) {
+    public Notification create(UUID userId, NotificationType type, String title, String message, String content, Priority priority) {
         var preferences = preferencesRepository.findByUserId(userId);
         if (preferences.isPresent() && preferences.get().isTypeDisabled(type)) {
             log.info("Notification type {} is disabled for user {}, rejecting creation", type, userId);
             throw new NotificationTypeDisabledException(userId, type);
         }
 
-        var notification = new Notification(userId, type, title, message);
+        if (content == null || content.isBlank()) {
+            throw new InvalidContentException("Content must not be blank");
+        }
+        if (content.length() > 255) {
+            throw new InvalidContentException("Content must not exceed 255 characters");
+        }
+
+        var effectivePriority = priority != null ? priority : Priority.LOW;
+        var notification = new Notification(userId, type, title, message, content, effectivePriority);
         var saved = notificationRepository.save(notification);
         log.info("Created notification {} of type {} for user {}", saved.getId(), type, userId);
         return saved;
@@ -56,6 +65,12 @@ public class NotificationService {
     public static class NotificationTypeDisabledException extends RuntimeException {
         public NotificationTypeDisabledException(UUID userId, NotificationType type) {
             super("Notification type " + type + " is disabled for user " + userId);
+        }
+    }
+
+    public static class InvalidContentException extends RuntimeException {
+        public InvalidContentException(String message) {
+            super(message);
         }
     }
 }

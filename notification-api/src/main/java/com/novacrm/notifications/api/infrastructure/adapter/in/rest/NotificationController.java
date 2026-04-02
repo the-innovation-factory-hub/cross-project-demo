@@ -29,7 +29,7 @@ public class NotificationController {
     @PostMapping
     public ResponseEntity<Notification> createNotification(@RequestBody CreateNotificationRequest request) {
         var notification = notificationService.create(
-                request.userId(), request.type(), request.title(), request.message());
+                request.userId(), request.type(), request.title(), request.message(), request.content(), request.priority());
         return ResponseEntity.status(HttpStatus.CREATED).body(notification);
     }
 
@@ -50,5 +50,12 @@ public class NotificationController {
         var problem = ProblemDetail.forStatusAndDetail(HttpStatus.UNPROCESSABLE_ENTITY, ex.getMessage());
         problem.setTitle("Notification Type Disabled");
         return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(problem);
+    }
+
+    @ExceptionHandler(NotificationService.InvalidContentException.class)
+    public ResponseEntity<ProblemDetail> handleInvalidContent(NotificationService.InvalidContentException ex) {
+        var problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
+        problem.setTitle("Invalid Content");
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(problem);
     }
 }

@@ -13,5 +13,6 @@ public record Notification(
         String title,
         String message,
         boolean read,
-        Instant createdAt
+        Instant createdAt,
+        Priority priority
 ) {}
