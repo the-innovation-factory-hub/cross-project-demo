@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: NovaCRM Notification API
   description: REST API for managing notifications and user notification preferences in the NovaCRM platform.
-  version: 1.0.0
+  version: 1.2.0
   contact:
     name: NovaCRM Notification Team
 
@@ -138,6 +138,11 @@ components:
           type: string
         message:
           type: string
+        content:
+          type: string
+          maxLength: 255
+        priority:
+          $ref: '#/components/schemas/Priority'
         read:
           type: boolean
         createdAt:
@@ -149,6 +154,8 @@ components:
         - type
         - title
         - message
+        - content
+        - priority
         - read
         - createdAt
 
@@ -179,6 +186,12 @@ components:
         - TASK_REMINDER
         - SYSTEM
 
+    Priority:
+      type: string
+      enum:
+        - HIGH
+        - LOW
+
     CreateNotificationRequest:
       type: object
       properties:
@@ -191,11 +204,18 @@ components:
           type: string
         message:
           type: string
+        content:
+          type: string
+          maxLength: 255
+        priority:
+          $ref: '#/components/schemas/Priority'
+          description: Optional. Defaults to LOW if omitted.
       required:
         - userId
         - type
         - title
         - message
+        - content
 
     UpdatePreferencesRequest:
       type: object

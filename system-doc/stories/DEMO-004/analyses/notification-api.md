@@ -36,13 +36,19 @@ The story DEMO-004 adds an optional **badge** field to notifications. A badge is
 ## Acceptance criteria (component-specific)
 
 1. **(AC#1)** The `Notification` entity has an optional `badgeUrl` field (nullable String column). Notifications can be created with or without a badge URL.
-2. **(AC#2)** When `badgeUrl` is provided, it must be a valid URL. If not, the API returns HTTP 400 with a ProblemDetail explaining the validation failure.
+YES any depth
+2. **(AC#2)** When `badgeUrl` is provided, it must be a valid URL. If not, the API returns HTTP 400 with a ProblemDetail explaining the validation failure.YES
+YES 400 ERROR
 3. **(AC#3)** When `badgeUrl` is provided, the URL scheme must be `https`. If not, the API returns HTTP 400.
+YES
 4. **(AC#4)** When `badgeUrl` is provided, the URL host must be under the `actito.com` domain (e.g., `images.actito.com`, `cdn.actito.com`, or `actito.com` itself). If not, the API returns HTTP 400.
+YES
 5. **(AC#5)** When `badgeUrl` is null or absent in the creation request, the notification is created successfully with a null `badgeUrl`.
+YES
 6. **(AC#6)** The `badgeUrl` field is returned in all API responses that include a `Notification` object (GET list, POST create, PUT mark-as-read).
+YES
 7. **(AC#7)** The `rest-api-notifications` OpenAPI contract is updated to version 1.3.0 to include the `badgeUrl` field.
-
+YES
 ## Contracts
 
 ### Produced contracts (this component owns)
@@ -172,6 +178,11 @@ Note: A 400 response already exists implicitly for invalid content; this formali
 ## Questions for architect / developer
 
 1. **Subdomain depth**: Should we accept any subdomain depth under `actito.com` (e.g., `https://a.b.c.actito.com/img.png`), or only direct subdomains (e.g., `https://cdn.actito.com/img.png`)? The current proposal accepts any depth (host equals `actito.com` or ends with `.actito.com`).
+YES
 2. **URL path/query restrictions**: The story specifies domain and scheme constraints. Are there additional constraints on the URL path (e.g., must end in an image extension like `.png`, `.jpg`)? The current proposal does not restrict the path.
+YES the allowed extension are PNG and JPEG
+
 3. **Maximum badge URL length**: Should there be a maximum length for the `badgeUrl` field? If so, what limit? The current proposal does not specify a length constraint beyond what the database column supports (default VARCHAR 255 in JPA).
+MAX 1024
 4. **Spoofing risk**: Should we guard against domain confusion attacks like `actito.com.evil.com`? The proposed implementation checks `host.equals("actito.com") || host.endsWith(".actito.com")`, which correctly rejects `actito.com.evil.com` (since its host does not end with `.actito.com` -- it ends with `.evil.com`).
+YES 
